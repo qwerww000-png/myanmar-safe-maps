@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Trusted Seller Directory</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f8;
+}
+header {
+    background: #1e88e5;
+    color: #fff;
+    padding: 15px;
+    text-align: center;
+}
+.container {
+    padding: 15px;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+.card {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+.card:hover { transform: scale(1.02); }
+.hidden { display: none; }
+.badge {
+    background: green;
+    color: #fff;
+    padding: 3px 8px;
+    font-size: 12px;
+    border-radius: 12px;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 5px;
+}
+.viber { background:#7b519d; color:#fff; }
+.tg { background:#229ED9; color:#fff; }
+.fb { background:#1877f2; color:#fff; }
+.back { background:#ccc; margin-bottom:10px; }
+.warning {
+    background:#fff3cd;
+    padding:10px;
+    border-left:5px solid orange;
+    margin-bottom:10px;
+}
+#searchBox {
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Trusted Seller Directory</h1>
+    <p>Account မလို | Admin Verified</p>
+</header>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home">
+    <h2>အသိုင်းအဝိုင်း ရွေးပါ</h2>
+    <div class="grid">
+        <div class="card" onclick="openCommunity('online')">
+            <h3>Online Sellers</h3>
+            <p>Online ရောင်းသူများ</p>
+        </div>
+        <div class="card" onclick="openCommunity('crypto')">
+            <h3>Crypto Community</h3>
+            <p>Crypto Seller များ</p>
+        </div>
+    </div>
+</div>
+
+<!-- SELLER LIST -->
+<div id="sellers" class="hidden">
+    <button class="back" onclick="goHome()">⬅ Home</button>
+
+    <div class="warning">
+        ⚠ ငွေလွှဲမပြုမီ Seller ကို သေချာစစ်ပါ
+    </div>
+
+    <h2 id="communityTitle"></h2>
+
+    <input type="text" id="searchBox" placeholder="Seller နာမည်ရှာပါ..." onkeyup="searchSeller()">
+
+    <div class="grid" id="sellerGrid"></div>
+</div>
+
+</div>
+
+<script>
+const data = {
+    online: {
+        title: "Online Seller Community",
+        sellers: [
+            {
+                name: "Ko Aung",
+                info: "Mobile Accessories",
+                viber: "viber://chat?number=+95911111111",
+                tg: "https://t.me/koaung",
+                fb: "https://facebook.com/koaung"
+            },
+            {
+                name: "Ma Thida",
+                info: "Clothing Seller",
+                viber: "viber://chat?number=+95922222222",
+                tg: "https://t.me/mathida",
+                fb: "https://facebook.com/mathida"
+            }
+        ]
+    },
+    crypto: {
+        title: "Crypto Trusted Sellers",
+        sellers: [
+            {
+                name: "Crypto Win",
+                info: "USDT Exchange",
+                viber: "viber://chat?number=+95933333333",
+                tg: "https://t.me/cryptowin",
+                fb: "https://facebook.com/cryptowin"
+            }
+        ]
+    }
+};
+
+let currentSellers = [];
+
+function openCommunity(key) {
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("sellers").classList.remove("hidden");
+
+    document.getElementById("communityTitle").innerText = data[key].title;
+
+    currentSellers = data[key].sellers;
+    document.getElementById("searchBox").value = "";
+    renderSellers(currentSellers);
+}
+
+function renderSellers(list) {
+    const grid = document.getElementById("sellerGrid");
+    grid.innerHTML = "";
+
+    list.forEach(s => {grid.innerHTML += 
+        <div class="card">
+            <h3>${s.name}</h3>
+            <span class="badge">Verified</span>
+            <p>${s.info}</p>
+            <button class="viber" onclick="window.open('${s.viber}')">Viber</button>
+            <button class="tg" onclick="window.open('${s.tg}')">Telegram</button>
+            <button class="fb" onclick="window.open('${s.fb}')">Facebook</button>
+        </div>;
+    });
+}
+
+function searchSeller() {
+    const keyword = document.getElementById("searchBox").value.toLowerCase();
+    const filtered = currentSellers.filter(s =>
+        s.name.toLowerCase().includes(keyword)
+    );
+    renderSellers(filtered);
+}
+
+function goHome() {
+    document.getElementById("sellers").classList.add("hidden");
+    document.getElementById("home").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
